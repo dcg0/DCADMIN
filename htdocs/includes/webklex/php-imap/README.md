@@ -137,7 +137,7 @@ The MIT License (MIT). Please see [License File][link-license] for more informat
 
 [ico-version]: https://img.shields.io/packagist/v/Webklex/php-imap.svg?style=flat-square
 [ico-license]: https://img.shields.io/badge/license-MIT-brightgreen.svg?style=flat-square
-[ico-travis]: https://img.shields.io/travis/Webklex/php-imap/master.svg?style=flat-square
+[ico-travis]: https://github.com/Webklex/php-imap/actions/workflows/tests.yaml/badge.svg?branch=master
 [ico-scrutinizer]: https://img.shields.io/scrutinizer/coverage/g/Webklex/php-imap.svg?style=flat-square
 [ico-code-quality]: https://img.shields.io/scrutinizer/g/Webklex/php-imap.svg?style=flat-square
 [ico-downloads]: https://img.shields.io/packagist/dt/Webklex/php-imap.svg?style=flat-square
