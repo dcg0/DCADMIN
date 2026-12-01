@@ -13,8 +13,8 @@ NuSOAP is a rewrite of SOAPx4, provided by NuSphere and Dietrich Ayala. It is a 
 </p>
 
 <p align=center>
-  <a href="https://github.com/pwnlabs/nusoap/actions"><img src="https://badgen.net/github/checks/pwnlabs/nusoap/master?cache=300"></a>
-  <a href="https://coveralls.io/r/pwnlabs/nusoap"><img src="https://badgen.net/coveralls/c/github/pwnlabs/nusoap?cache=300"></a>
+  <a href="https://github.com/contributte/nusoap/actions/workflows/tests.yml"><img src="https://github.com/contributte/nusoap/actions/workflows/tests.yml/badge.svg?branch=master"></a>
+  <a href="https://github.com/contributte/nusoap/actions/workflows/coverage.yml"><img src="https://github.com/contributte/nusoap/actions/workflows/coverage.yml/badge.svg?branch=master"></a>
   <a href="https://packagist.org/packages/econea/nusoap"><img src="https://badgen.net/packagist/dm/econea/nusoap"></a>
   <a href="https://packagist.org/packages/econea/nusoap"><img src="https://badgen.net/packagist/dt/econea/nusoap"></a>
   <a href="https://packagist.org/packages/econea/nusoap"><img src="https://badgen.net/packagist/v/econea/nusoap"></a>
