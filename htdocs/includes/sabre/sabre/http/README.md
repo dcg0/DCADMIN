@@ -30,7 +30,7 @@ Build status
 
 | branch | status                                                                                                        |
 |--------|---------------------------------------------------------------------------------------------------------------|
-| master | [![Build Status](https://travis-ci.org/sabre-io/http.svg?branch=master)](https://travis-ci.org/sabre-io/http) |
+| master | [![Build Status](https://github.com/sabre-io/http/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/sabre-io/http/actions/workflows/ci.yml) |
 | 4.2    | [![Build Status](https://travis-ci.org/sabre-io/http.svg?branch=4.2)](https://travis-ci.org/sabre-io/http)    |
 | 3.0    | [![Build Status](https://travis-ci.org/sabre-io/http.svg?branch=3.0)](https://travis-ci.org/sabre-io/http)    |
 
