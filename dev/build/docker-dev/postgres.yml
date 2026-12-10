@@ -9,7 +9,7 @@ services:
     postgres:
         image: postgres:latest
         environment:
-            POSTGRES_PASSWORD: rootpassfordev
+            POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD before starting Docker Compose}"
         networks:
             - internal-pod
             - external-pod

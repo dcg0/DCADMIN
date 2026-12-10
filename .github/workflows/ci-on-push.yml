@@ -5,9 +5,10 @@ on:
   push:
     # Executer only on push of the main repository, not on fork.
     branches:
+      - main
       - develop
       - master
-      - '=.0'
+      - '*.0'
     paths-ignore:
       - '.agents/**'
 

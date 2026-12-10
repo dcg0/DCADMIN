@@ -4,19 +4,27 @@ The docker-compose.yml file is a sample of a config file to use to build and run
 current workspace with Docker. This docker image is intended for **development usage**. 
 For a production usage you should consider official packages on https://hub.docker.com/r/dolibarr/dolibarr.
 
+Before building or running, define the host IDs:
 
-Before build/run, define the variable HOST_USER_ID as following:
+        export HOST_USER_ID="$(id -u)"
+        export HOST_GROUP_ID="$(id -g)"
 
-        export HOST_USER_ID=$(id -u)
+When using MariaDB, also set a local password that is not committed to the repository:
 
-Go in repository build/docker :
+        export MYSQL_ROOT_PASSWORD='choose-a-strong-local-password'
 
-        cd dev/build/docker
+When using PostgreSQL, set its local password instead:
+
+        export POSTGRES_PASSWORD='choose-a-strong-local-password'
+
+Go to the repository's development Docker directory:
+
+        cd dev/build/docker-dev
 
 And then, depending on whether you want to run with a MariaDB database or
 PostgreSQL database, you can run:
 
-        docker compose -f docker-compose.yml -f mariadb.yml up
+        docker compose --profile mariadb -f docker-compose.yml -f mariadb.yml up
 
 or
 
@@ -27,12 +35,12 @@ In the case of PostgreSQL, only Dolibarr, MailDev and the PostgreSQL database wi
 
 The URL to go to the installed Dolibarr is :
 
-        http://0.0.0.0
+        http://127.0.0.1
 
 In Dolibarr configuration Email let PHP mail function, To see all mail send by
 Dolibarr go to maildev
 
-        http://0.0.0.0:8081
+        http://127.0.0.1:8081
 
 Setup the database connection during the installation process, please use
 mariadb or postgres (name of the database container) as database host.

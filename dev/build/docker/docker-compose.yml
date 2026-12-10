@@ -24,4 +24,4 @@ services:
             DOLI_DB_USER: "root"
             DOLI_DB_PASSWORD: $MYSQL_ROOT_PWD
         ports:
-            - "8080:80"
+            - "127.0.0.1:8080:80"

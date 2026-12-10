@@ -8,11 +8,12 @@ networks:
 services:
     mariadb:
         image: mariadb:latest
+        profiles:
+            - mariadb
         environment:
-            MYSQL_ROOT_PASSWORD: rootpassfordev
             MYSQL_DATABASE: dolibarr
         ports:
-            - "3306:3306"
+            - "127.0.0.1:3306:3306"
         networks:
             - internal-pod
             - external-pod
@@ -20,14 +21,15 @@ services:
         build: .
         environment:
             HOST_USER_ID: $HOST_USER_ID
+            HOST_GROUP_ID: $HOST_GROUP_ID
             PHP_INI_DATE_TIMEZONE: $PHP_INI_DATE_TIMEZONE
             PHP_INI_MEMORY_LIMIT: $PHP_INI_MEMORY_LIMIT
         volumes:
             - ../../../htdocs:/var/www/html/
             - ../../../documents:/var/www/documents
         ports:
-            - "80:80"
-            - "9000:9000"
+            - "127.0.0.1:80:80"
+            - "127.0.0.1:9000:9000"
         depends_on:
             - mail
         networks:
@@ -40,8 +42,8 @@ services:
     mail:
         image: maildev/maildev
         ports:
-            - "8081:1080"
-            - "25:1025"
+            - "127.0.0.1:8081:1080"
+            - "127.0.0.1:25:1025"
         networks:
             - internal-pod
             - external-pod

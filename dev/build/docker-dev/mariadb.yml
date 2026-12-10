@@ -9,10 +9,10 @@ services:
     mariadb:
         image: mariadb:latest
         environment:
-            MYSQL_ROOT_PASSWORD: rootpassfordev
+            MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD before starting Docker Compose}"
             MYSQL_DATABASE: dolibarr
         ports:
-            - "3306:3306"
+            - "127.0.0.1:3306:3306"
         networks:
             - internal-pod
             - external-pod
@@ -26,7 +26,7 @@ services:
         depends_on:
             - mariadb
         ports:
-            - "8080:80"
+            - "127.0.0.1:8080:80"
         networks:
             - internal-pod
             - external-pod
