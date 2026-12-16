@@ -17,6 +17,9 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Test DCADMIN portal and service worker
+        run: node --test test/pwa/portal.test.cjs
+
       - name: Detect likely committed secrets
         shell: bash
         run: |

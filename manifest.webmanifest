@@ -1,4 +1,5 @@
 {
+  "id": "./",
   "name": "DCADMIN",
   "short_name": "DCADMIN",
   "description": "Acceso web de DCADMIN para gestión empresarial.",
@@ -9,6 +10,7 @@
   "orientation": "any",
   "theme_color": "#07121a",
   "background_color": "#07121a",
+  "categories": ["business", "productivity"],
   "icons": [
     {
       "src": "pwa-icon.svg",
