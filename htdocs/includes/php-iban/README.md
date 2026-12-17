@@ -3,7 +3,7 @@ php-iban
 
 `php-iban` is a library for parsing, validating and generating IBAN (and IIBAN) bank account information in PHP.
 
-[![Build Status](https://travis-ci.org/globalcitizen/php-iban.png)](https://travis-ci.org/globalcitizen/php-iban)
+[![Build Status](https://github.com/globalcitizen/php-iban/actions/workflows/tests.yml/badge.svg)](https://github.com/globalcitizen/php-iban/actions/workflows/tests.yml)
 [![Latest Stable Version](https://poser.pugx.org/globalcitizen/php-iban/v/stable)](https://packagist.org/packages/globalcitizen/php-iban) 
 [![License](https://poser.pugx.org/globalcitizen/php-iban/license)](https://packagist.org/packages/globalcitizen/php-iban)
 
