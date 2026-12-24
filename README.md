@@ -25,6 +25,12 @@ Dolibarr has a large community ready to help you, free forums and [preferred par
 ![ScreenShot](https://www.dolibarr.org/medias/dolibarr_screenshot1_1920x1080.jpg)
 
 
+## Seguridad del repositorio
+
+Este repositorio sigue el estándar de seguridad de DC-LAB. El archivo `.gitignore` de la raíz parte de la base universal de DC-LAB y se adaptó a DCADMIN: se retiraron las reglas que ocultarían código o datos necesarios del proyecto (`core`, `lib/`, `dist/`, `log/`, `Testing/`, `*.map`, `*.lst`, `Makefile`, `tmp/`), se exceptúa `dev/build/` y se conservan las reglas propias heredadas de Dolibarr.
+
+Importante: `.gitignore` solo afecta a archivos nuevos; no desrastrea ni borra nada de lo ya publicado en Git. Nunca subas secretos reales (claves, tokens, `.env`, keystores). Si detectas un secreto ya publicado, avísalo para rotarlo; la política de reporte está en `SECURITY.md`.
+
 ## LICENSE
 
 Dolibarr is released under the terms of the GNU General Public License as published by the Free Software Foundation; either Version 3 of the License, or (at your option) any later version (GPL-3+).

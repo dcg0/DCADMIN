@@ -191,3 +191,8 @@ select#date_startday, select#date_startmonth, select#date_endday, select#date_en
 DB_PASSWORD="${DCADMIN_DB_PASSWORD:-$(openssl rand -hex 24 2>/dev/null || head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n')}"
 ROOT_PASSWORD="${DCADMIN_ROOT_PASSWORD:-$(openssl rand -hex 24 2>/dev/null || head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n')}"
 El wrapper permite cambio de tamaño de ventana, orientación horizontal, teclado físico, tecla Escape como navegación atrás, zoom y enlaces externos. El servidor debe ser accesible desde el Chromebook y, si se usa internet, debe publicar HTTPS con un certificado válido.
+# - Git no ignora archivos que ya están siendo rastreados.
+# Configuración local que suele contener credenciales
+# No ignores *.pem ni *.crt de forma global; pueden ser certificados públicos.
+# Jupyter: conserva notebooks; ignora solo checkpoints.
+# Nota: Makefile puede ser código fuente del proyecto.
