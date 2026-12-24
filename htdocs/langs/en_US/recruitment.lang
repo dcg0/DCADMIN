@@ -69,3 +69,6 @@ ErrorRecruitmmentCandidatureAlreadyExists= Recruitment candidature already exist
 RecruitmentCandidatureSaved=Recruitement candidature successfully saved
 NoOpenJobOffer=No open job offers at the moment
 ShowPositionToBeFilled=Show Position to be filled
+# Keys added for DCADMIN (renamed or missing English translations)
+RecruitmentAbout=About Recruitment
+RecruitmentAboutPage=Recruitment about page
