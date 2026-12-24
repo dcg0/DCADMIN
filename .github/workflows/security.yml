@@ -25,7 +25,10 @@ jobs:
         run: |
           set -euo pipefail
           # List file paths only; never copy secret-like values into CI logs.
-          if git grep -l -I -E '(BEGIN (RSA|EC|OPENSSH|PGP) PRIVATE KEY|AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9_]{20,}|AIza[0-9A-Za-z_-]{35})' -- . ':!SECURITY.md'; then
+          # Exclude dev/build/exe/doliwamp/ca_demo_dolibarr.key: it is the public demo
+          # key shipped by upstream Dolibarr in its doliwamp Windows installer
+          # (same SHA-256 as Dolibarr/dolibarr develop and 22.0), not a real secret.
+          if git grep -l -I -E '(BEGIN (RSA|EC|OPENSSH|PGP) PRIVATE KEY|AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9_]{20,}|AIza[0-9A-Za-z_-]{35})' -- . ':!SECURITY.md' ':!dev/build/exe/doliwamp/ca_demo_dolibarr.key'; then
             echo 'Potential secret detected. Remove it and rotate it before merging.' >&2
             exit 1
           fi
