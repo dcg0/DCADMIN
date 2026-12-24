@@ -109,3 +109,6 @@ NumberOfCategories=Number of tags/categories
 MyTag=My tag
 BackToCategoryTypes=Back to types of category
 CategoriesTranslationsExtrafields=Categorie translation attributes extrafields
+# Keys added for DCADMIN (renamed or missing English translations)
+TicketsCategoriesArea=Tickets Categories
+KnowledgemanagementsCategoriesArea=KM article Categories

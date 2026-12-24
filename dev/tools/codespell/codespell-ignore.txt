@@ -111,3 +111,12 @@ blacklists
 confirmactionxxx
 udate
 checkES
+
+# Spanish words used in DCADMIN docs and UI text
+administrativo
+requiere
+inicial
+oficial
+accesible
+administrar
+comercial

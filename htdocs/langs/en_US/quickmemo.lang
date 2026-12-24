@@ -102,3 +102,15 @@ Memos = Memos
 UpdateError = Update error
 QuickMemoCantDeleteThisPrivateModel = Can't delete this private model
 PleaseSelectAtLeastOneRow = Please select at least one row
+# Keys added for DCADMIN (renamed or missing English translations)
+Bold=Bold
+Italic=Italic
+Underline=Underline
+H1=Heading 1
+H2=Heading 2
+H3=Heading 3
+Checkbox=Checkbox
+NewNote=New note
+NoPresetsFound=No presets found
+QuickMemoDeleteModelError=Error while deleting the memo template
+QuickMemoSaveModelOrderError=Error while saving the order of memo templates
