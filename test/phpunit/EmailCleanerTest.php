@@ -224,9 +224,16 @@ class EmailCleanerTest extends \PHPUnit\Framework\TestCase
 			return true;
 		});
 		$db->expects($shouldWrite ? $this->once() : $this->never())->method('last_insert_id')->willReturn(123);
-		$cleaner = $this->getMockBuilder(EmailCleaner::class)->setConstructorArgs(array($db))->setMethods(array('runEmailCleaner'))->getMock();
+			$cleaner = $this->getMockBuilder(EmailCleaner::class)->setConstructorArgs(array($db))->setMethods(array('runEmailCleaner'))->getMock();
 		$cleaner->method('runEmailCleaner')->willReturn(array('clean_body' => 'Current answer', 'confidence' => 0.8, 'engine' => 'fallback', 'fallback_used' => 1));
 		$collector = (object) array('id' => 5);
+		$filesystemWarnings = array();
+		set_error_handler(function ($severity, $message, $file, $line) use (&$filesystemWarnings) {
+			if (stripos($message, 'open_basedir') !== false || stripos($message, 'mkdir') !== false || stripos($message, 'file_put_contents') !== false) {
+				$filesystemWarnings[] = $message.' at '.$file.':'.$line;
+			}
+			return false;
+		});
 		try {
 			$result = $cleaner->processEmailCollectorMessage(array('messagetext' => 'Current answer', 'header' => 'Message-ID: <current@example.test>'), $collector);
 			$this->assertSame($eventId > 0 ? $eventId : null, $result['fk_actioncomm']);
@@ -237,8 +244,11 @@ class EmailCleanerTest extends \PHPUnit\Framework\TestCase
 				$this->assertSame($expectedStatus, $result['ai_request_log_status']);
 				$this->assertArrayNotHasKey('ai_request_log_id', $result);
 			}
-			$this->assertFileExists($result['file']);
+			$diagnostic = 'Filesystem warnings: '.implode(' | ', $filesystemWarnings);
+			$this->assertDirectoryExists(dirname($result['file']), 'EmailCleaner output directory is missing. '.$diagnostic);
+			$this->assertFileExists($result['file'], 'EmailCleaner output file is missing. '.$diagnostic);
 		} finally {
+			restore_error_handler();
 			dol_delete_dir_recursive($conf->ai->dir_output);
 		}
 	}
