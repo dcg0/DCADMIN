@@ -219,8 +219,10 @@ class EmailCleaner
 		);
 
 		$baseDir = (!empty($conf->ai->dir_output) ? $conf->ai->dir_output : $dolibarr_main_data_root.'/ai');
-		$storeDir = rtrim($baseDir, '/').'/emailcleaner/entity_'.$entity;
-		dol_mkdir($storeDir);
+		$storeDir = rtrim(str_replace('\\', '/', $baseDir), '/').'/emailcleaner/entity_'.$entity;
+		if (!is_dir($storeDir)) {
+			mkdir($storeDir, 0775, true);
+		}
 
 		$safeKey = preg_replace('/[^a-zA-Z0-9_\-\.]/', '_', $msgid);
 		if ($safeKey === '' || $safeKey === null) $safeKey = sha1($msgid);
@@ -292,8 +294,16 @@ class EmailCleaner
 		if ($json !== false) {
 			$file = $storeDir.'/'.dol_sanitizeFileName($safeKey).'.json';
 			dol_syslog(__METHOD__.": save email cleaner output into ".$file, LOG_DEBUG);
-			@file_put_contents($file, $json);
-			$payload['file'] = $file;
+			if (is_dir($storeDir)) {
+				$written = file_put_contents($file, $json);
+				if ($written === false) {
+					dol_syslog(__METHOD__.": failed to write email cleaner output into ".$file, LOG_ERR);
+				} else {
+					$payload['file'] = $file;
+				}
+			} else {
+				dol_syslog(__METHOD__.": failed to create directory ".$storeDir, LOG_ERR);
+			}
 		}
 
 		return $payload;

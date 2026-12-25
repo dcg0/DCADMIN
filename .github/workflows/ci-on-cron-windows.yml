@@ -122,10 +122,13 @@ jobs:
           SET TEST_DIR=%CD%\test
           SET INITDEMO_DIR=%CD%\dev\initdemo
           SET SESSION_DIR=%TEMP%\php_sessions
+          SET TEST_TEMP_DIR=%TEMP%\dcadmin-phpunit-tmp
           mkdir %SESSION_DIR%
+          mkdir %TEST_TEMP_DIR%
           ECHO "==== Create INI file to set open_basedir ==="
           echo [php] > %INIFILE%
-          echo open_basedir^="%HTDOCS_DIR%;%DATA_DIR%;%TEST_DIR%;%INITDEMO_DIR%;%PHPROOT%;%SESSION_DIR%" >> %INIFILE%
+          echo open_basedir^="%HTDOCS_DIR%;%DATA_DIR%;%TEST_DIR%;%INITDEMO_DIR%;%PHPROOT%;%SESSION_DIR%;%TEST_TEMP_DIR%" >> %INIFILE%
+          echo sys_temp_dir^="%TEST_TEMP_DIR%" >> %INIFILE%
           echo session.save_path^="%SESSION_DIR%" >> %INIFILE%
           REM Unset PHP_INI_SCAN_DIR to disable open_basedir restrictions (to limit debug effort)
           REM SET PHP_INI_SCAN_DIR=
@@ -133,6 +136,7 @@ jobs:
           type %INIFILE%
           ECHO "==== Verify it is used by PHP ==="
           php --ini
+          php -r "$d=sys_get_temp_dir();$e=getenv('TEST_TEMP_DIR');echo 'PHP TEMP DIR '.$d.PHP_EOL;if(!is_dir($d)||!is_writable($d)||strcasecmp(realpath($d),realpath($e))!==0)exit(1);$f=tempnam($d,'open-basedir-');if($f===false)exit(1);unlink($f);"
           REM TEST OPEN_BASEDIR restriction is not limiting wrongly
           REM THE DATA_DIR MUST BE CREATED HERE - open_base does not allow it's creation
           mkdir "%DATA_DIR%"

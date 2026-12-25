@@ -224,7 +224,7 @@ class EmailCleanerTest extends \PHPUnit\Framework\TestCase
 			return true;
 		});
 		$db->expects($shouldWrite ? $this->once() : $this->never())->method('last_insert_id')->willReturn(123);
-		$cleaner = $this->getMockBuilder(EmailCleaner::class)->setConstructorArgs(array($db))->setMethods(array('runEmailCleaner'))->getMock();
+			$cleaner = $this->getMockBuilder(EmailCleaner::class)->setConstructorArgs(array($db))->setMethods(array('runEmailCleaner'))->getMock();
 		$cleaner->method('runEmailCleaner')->willReturn(array('clean_body' => 'Current answer', 'confidence' => 0.8, 'engine' => 'fallback', 'fallback_used' => 1));
 		$collector = (object) array('id' => 5);
 		try {
@@ -237,7 +237,8 @@ class EmailCleanerTest extends \PHPUnit\Framework\TestCase
 				$this->assertSame($expectedStatus, $result['ai_request_log_status']);
 				$this->assertArrayNotHasKey('ai_request_log_id', $result);
 			}
-			$this->assertFileExists($result['file']);
+			$this->assertDirectoryExists(dirname($result['file']), 'EmailCleaner output directory is missing.');
+			$this->assertFileExists($result['file'], 'EmailCleaner output file is missing.');
 		} finally {
 			dol_delete_dir_recursive($conf->ai->dir_output);
 		}
