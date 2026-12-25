@@ -1,3 +1,559 @@
+# =============================================================================
+# DC-LAB | .gitignore UNIVERSAL
+# Base segura para repositorios de software, Linux, Python, C/C++, Android,
+# Arduino/PlatformIO, Node.js, Java, Rust, Go, .NET, IDEs y herramientas.
+#
+# IMPORTANTE:
+# - Revisa las reglas específicas de cada proyecto antes de adoptarlo.
+# - Git no ignora archivos que ya están siendo rastreados.
+# - Nunca publiques secretos. Si una clave/token ya se publicó, revócala/ rótala.
+# - Los archivos de ejemplo (.env.example) sí pueden versionarse.
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+# 1. SECRETOS Y CONFIGURACIÓN LOCAL
+# -----------------------------------------------------------------------------
+
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env.template
+!.env.*.template
+
+# Configuración local que suele contener credenciales
+secrets/
+secret/
+.secrets/
+credentials/
+*.secret
+*.credentials
+credentials.json
+client_secret*.json
+service-account*.json
+service_account*.json
+firebase-adminsdk*.json
+
+# Tokens y archivos de autenticación
+.npmrc
+.pypirc
+.netrc
+.boto
+.aws/credentials
+.azure/
+.gcloud/
+.kube/config
+
+# EXCEPCIONES: plantillas públicas de configuración
+!.npmrc.example
+!.pypirc.example
+
+
+# -----------------------------------------------------------------------------
+# 2. LLAVES PRIVADAS, CERTIFICADOS Y FIRMAS
+# -----------------------------------------------------------------------------
+
+*.key
+*.p12
+*.pfx
+*.p7b
+*.p7c
+*.jks
+*.keystore
+*.mobileprovision
+*.provisionprofile
+*_private.pem
+*-private.pem
+private*.pem
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+id_ecdsa
+id_ecdsa.*
+id_dsa
+id_dsa.*
+*.ppk
+
+# Certificados públicos: normalmente pueden versionarse.
+# No ignores *.pem ni *.crt de forma global; pueden ser certificados públicos.
+
+
+# -----------------------------------------------------------------------------
+# 3. SISTEMA OPERATIVO Y METADATOS
+# -----------------------------------------------------------------------------
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+.VolumeIcon.icns
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux / escritorios
+.directory
+.Trash-*
+.nfs*
+
+# Copias de seguridad y archivos temporales comunes
+*~
+*.bak
+*.old
+*.orig
+*.rej
+*.tmp
+*.temp
+*.swp
+*.swo
+*.swn
+*.lock.tmp
+
+
+# -----------------------------------------------------------------------------
+# 4. EDITORES E IDE
+# -----------------------------------------------------------------------------
+
+# Visual Studio Code: se conserva la configuración compartida del proyecto.
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# JetBrains
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# NetBeans
+/nbproject/private/
+
+# Vim / Emacs
+[._]*.s[a-z]
+!*.s[a-z]/
+*~
+.#*
+\#*#
+
+
+# -----------------------------------------------------------------------------
+# 5. LOGS, VOLCADOS Y ARCHIVOS GENERADOS
+# -----------------------------------------------------------------------------
+
+*.log
+logs/
+# [DCADMIN] regla retirada: ocultaria codigo/datos del proyecto (ver README, estandar de seguridad)
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+lerna-debug.log*
+*.stackdump
+*.core
+# [DCADMIN] regla retirada: ocultaria codigo/datos del proyecto (ver README, estandar de seguridad)
+core.*
+hs_err_pid*
+replay_pid*
+*.dmp
+
+
+# -----------------------------------------------------------------------------
+# 6. PYTHON
+# -----------------------------------------------------------------------------
+
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+# [DCADMIN] regla retirada: ocultaria codigo/datos del proyecto (ver README, estandar de seguridad)
+downloads/
+eggs/
+.eggs/
+# [DCADMIN] regla retirada: ocultaria codigo/datos del proyecto (ver README, estandar de seguridad)
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+pip-wheel-metadata/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Entornos virtuales
+.venv/
+venv/
+ENV/
+env/
+env.bak/
+venv.bak/
+
+# Herramientas Python
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.mypy_cache/
+.dmypy.json
+.pyre/
+.ruff_cache/
+.hypothesis/
+.ipynb_checkpoints/
+.pytype/
+.Python
+
+# Jupyter: conserva notebooks; ignora solo checkpoints.
+.profile/
+ipython_config.py
+
+
+# -----------------------------------------------------------------------------
+# 7. JAVASCRIPT / TYPESCRIPT / NODE.JS
+# -----------------------------------------------------------------------------
+
+node_modules/
+.npm/
+.pnpm-store/
+.yarn/*
+!.yarn/patches/
+!.yarn/plugins/
+!.yarn/releases/
+!.yarn/versions/
+.parcel-cache/
+.next/
+.nuxt/
+.nitro/
+.output/
+.svelte-kit/
+.vuepress/dist/
+.angular/
+.turbo/
+.cache/
+coverage/
+.nyc_output/
+# [DCADMIN] regla retirada: ocultaria codigo/datos del proyecto (ver README, estandar de seguridad)
+lib-cov/
+*.tsbuildinfo
+
+# No ignores package-lock.json, yarn.lock ni pnpm-lock.yaml:
+# los archivos de bloqueo deben versionarse normalmente.
+
+
+# -----------------------------------------------------------------------------
+# 8. JAVA / KOTLIN / GRADLE / ANDROID
+# -----------------------------------------------------------------------------
+
+.gradle/
+**/build/
+!dev/build/
+local.properties
+.cxx/
+.externalNativeBuild/
+captures/
+.navigation/
+*.hprof
+*.jks
+*.keystore
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.war
+*.ear
+
+# Mantén gradlew, gradlew.bat, gradle-wrapper.jar y archivos de configuración.
+# Si el APK/AAB es un entregable del repositorio, elimina las reglas
+# correspondientes de esta sección.
+
+
+# -----------------------------------------------------------------------------
+# 9. C / C++ / CMake / Make
+# -----------------------------------------------------------------------------
+
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+compile_commands.json
+# [DCADMIN] regla retirada: ocultaria codigo/datos del proyecto (ver README, estandar de seguridad)
+# [DCADMIN] regla retirada: ocultaria codigo/datos del proyecto (ver README, estandar de seguridad)
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+*.out
+*.app
+*.gcda
+*.gcno
+*.profraw
+*.profdata
+
+# Nota: Makefile puede ser código fuente del proyecto.
+# Si tu repositorio necesita versionar Makefile, elimina la regla "Makefile".
+
+
+# -----------------------------------------------------------------------------
+# 10. ARDUINO / PLATFORMIO / ELECTRÓNICA
+# -----------------------------------------------------------------------------
+
+.pio/
+.platformio/
+arduino/.build/
+*.hex
+*.elf
+*.eep
+# [DCADMIN] regla retirada: ocultaria codigo/datos del proyecto (ver README, estandar de seguridad)
+*.bin
+*.uf2
+# [DCADMIN] regla retirada: ocultaria codigo/datos del proyecto (ver README, estandar de seguridad)
+*.elf
+*.elf.map
+
+# No ignores archivos .ino, .cpp, .h, bibliotecas ni esquemas fuente.
+
+
+# -----------------------------------------------------------------------------
+# 11. RUST
+# -----------------------------------------------------------------------------
+
+/target/
+**/*.rs.bk
+
+
+# -----------------------------------------------------------------------------
+# 12. GO
+# -----------------------------------------------------------------------------
+
+/vendor/
+*.test
+*.out
+
+
+# -----------------------------------------------------------------------------
+# 13. .NET / C#
+# -----------------------------------------------------------------------------
+
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.cache
+project.lock.json
+artifacts/
+TestResults/
+.nuget/
+
+
+# -----------------------------------------------------------------------------
+# 14. PHP / COMPOSER / LARAVEL
+# -----------------------------------------------------------------------------
+
+/vendor/
+.phpunit.cache/
+.phpunit.result.cache
+.php-cs-fixer.cache
+.phpactor.json
+/.phpunit-watcher.yml
+/storage/*.key
+/bootstrap/cache/*.php
+/public/hot
+
+
+# -----------------------------------------------------------------------------
+# 15. RUBY / RAILS
+# -----------------------------------------------------------------------------
+
+.bundle/
+vendor/bundle/
+.bundle/config
+.byebug_history
+coverage/
+# [DCADMIN] regla retirada: ocultaria codigo/datos del proyecto (ver README, estandar de seguridad)
+# [DCADMIN] regla retirada: ocultaria codigo/datos del proyecto (ver README, estandar de seguridad)
+*.gem
+
+
+# -----------------------------------------------------------------------------
+# 16. SWIFT / XCODE / IOS
+# -----------------------------------------------------------------------------
+
+.build/
+DerivedData/
+*.xcuserstate
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+xcuserdata/
+.swiftpm/
+Package.resolved
+
+
+# -----------------------------------------------------------------------------
+# 17. DOCKER / CONTENEDORES / INFRAESTRUCTURA
+# -----------------------------------------------------------------------------
+
+# Overrides locales; conserva Dockerfile y compose.yaml versionados.
+docker-compose.override.yml
+docker-compose.override.yaml
+compose.override.yml
+compose.override.yaml
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Kubernetes / Helm: evita archivos de secretos locales.
+*-secret.yaml
+*-secret.yml
+secrets.yaml
+secrets.yml
+
+
+# -----------------------------------------------------------------------------
+# 18. BASES DE DATOS Y DATOS LOCALES
+# -----------------------------------------------------------------------------
+
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.mdb
+*.accdb
+*.dump
+*.bak.sql
+*.sql.gz
+
+# Datos locales y datasets: revisa antes de ignorar carpetas completas.
+data/local/
+datasets/local/
+instance/
+
+
+# -----------------------------------------------------------------------------
+# 19. DISEÑO, CAD, FABRICACIÓN Y MULTIMEDIA
+# -----------------------------------------------------------------------------
+
+# Archivos de respaldo/autoguardado de CAD
+*.FCStd1
+*.FCBak
+*.autosave
+*.bak1
+*.bak2
+
+# FreeCAD: no se ignoran archivos fuente .FCStd ni macros .FCMacro.
+# CNC/CAM: no se ignoran G-code, DXF, STEP, STL ni dibujos fuente por defecto.
+# Agrega reglas específicas si los archivos generados son demasiado grandes.
+
+
+# -----------------------------------------------------------------------------
+# 20. DOCUMENTACIÓN GENERADA Y SITIOS ESTÁTICOS
+# -----------------------------------------------------------------------------
+
+_site/
+.sass-cache/
+.jekyll-cache/
+.docusaurus/
+storybook-static/
+.vuepress/dist/
+docs/_build/
+
+
+# -----------------------------------------------------------------------------
+# 21. ARCHIVOS GRANDES / PAQUETES / INSTALADORES
+# -----------------------------------------------------------------------------
+
+*.iso
+*.img
+*.dmg
+*.pkg
+*.deb
+*.rpm
+*.msi
+*.7z
+*.rar
+*.zip
+*.tar
+*.tgz
+*.gz
+*.xz
+
+# Quita las reglas anteriores si esos binarios son entregables intencionales.
+
+
+# -----------------------------------------------------------------------------
+# 22. PRUEBAS, COBERTURA Y RESULTADOS LOCALES
+# -----------------------------------------------------------------------------
+
+test-results/
+playwright-report/
+blob-report/
+.nyc_output/
+coverage/
+.coverage
+junit.xml
+
+
+# -----------------------------------------------------------------------------
+# FIN | DC-LAB
+# -----------------------------------------------------------------------------
+
+
+# [DCADMIN] Artefactos publicos del paquete demo doliwamp de Dolibarr (upstream).
+# No son secretos propios; se conservan rastreados.
+!dev/build/exe/doliwamp/UsedPort.exe
+!dev/build/exe/doliwamp/ca_demo_dolibarr.key
+
+# =============================================================================
+# DCADMIN | Reglas propias del proyecto (heredadas de Dolibarr, se conservan)
+# =============================================================================
 htdocs/conf/conf.php
 htdocs/conf/conf.php.old
 htdocs/conf/conf.php.sav
