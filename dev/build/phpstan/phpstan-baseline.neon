@@ -3847,7 +3847,7 @@ parameters:
 			path: ../../../htdocs/core/modules/modRecruitment.class.php
 
 		-
-			message: '#^Property DolibarrModules\:\:\$export_permission \(array\<array\<array\{string, string\}\>\>\) does not accept non\-empty\-array\<array\<array\{0\: string, 1\?\: string\}\>\>\.$#'
+			message: '#^Property DCADMINModules\:\:\$export_permission \(array\<array\<array\{string, string\}\>\>\) does not accept non\-empty\-array\<array\<array\{0\: string, 1\?\: string\}\>\>\.$#'
 			identifier: assign.propertyType
 			count: 1
 			path: ../../../htdocs/core/modules/modUser.class.php
